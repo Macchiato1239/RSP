@@ -1,3 +1,4 @@
+"""Contains implementation for graph using adjacency list"""
 class Node:
     def __init__(self, val):
         """Directional?"""

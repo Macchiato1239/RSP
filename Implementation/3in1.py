@@ -1,3 +1,4 @@
+"""Contains implementation for bfs,dfs and binary tree"""
 from collections import deque
 class Node:
     def __init__(self, val):
@@ -32,7 +33,6 @@ class Binary_Tree:
         nodes=deque([])
         while queue:
             node_val=queue.popleft()
-            print(node_val)
             if not nodes:
                 self.__root=Node(node_val)
                 nodes.append(self.__root)
@@ -45,6 +45,33 @@ class Binary_Tree:
                 nodes.append(filled_node.left)
                 nodes.append(filled_node.right)
 
+class BST:
+    def __init__(self):
+        self.__root=None
+    @property
+    def root(self):
+        return self.__root
+    def struct(self, nlist):
+        for i in nlist:
+            if self.__root is None:
+                self.__root=Node(i)
+            else:
+                node=self.__root
+                while True:
+                    left=node.left
+                    right=node.right
+                    if i>=node.val:
+                        if not right:
+                            node.right=Node(i)
+                            break
+                        else:
+                            node=node.right
+                    else:
+                        if not left:
+                            node.left=Node(i)
+                            break
+                        else:
+                            node=node.left
 
 
 def BFS(tree_root):
@@ -66,9 +93,11 @@ def DFS(node):
     print(a)
 
 #I manually assigned nodes before implementing the struct function
-tree=Binary_Tree()
-tree.struct([1,2,3,4,5,6,7])
-DFS(tree.root)
-BFS(tree.root)
+# tree=Binary_Tree()
+# tree.struct([1,2,3,4,5,6,7])
+# DFS(tree.root)
+# BFS(tree.root)
 
-
+bst=BST()
+bst.struct([1,2,3,4,5,6,7])
+BFS(bst.root)
