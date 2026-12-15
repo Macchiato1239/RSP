@@ -45,6 +45,7 @@ class Binary_Tree:
                 nodes.append(filled_node.left)
                 nodes.append(filled_node.right)
 
+
 class BST:
     def __init__(self):
         self.__root=None
