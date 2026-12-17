@@ -18,10 +18,8 @@ def partition(arr, start, end) -> int:
     return a
 
 def quick_sort(arr, start, end):
-    if start<end:
+    if start < end:
         a = partition(arr, start, end)
         quick_sort(arr, start, a-1)
         quick_sort(arr, a+1, end)
-arr=[5,2,8,1,3,10]
-quick_sort(arr, 0, len(arr)-1)
-print(arr)
+        #DO NOT INCLUDE THE PIVOT
